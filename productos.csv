@@ -1,16 +1,93 @@
 codigo,nombre,categoria,precio,descripcion,fotos,estado
-AUR-001,Manilla tejida Bolsa de dinero,Manillas,105000,,manilla-tejida-bolsa-de-dinero.jpg,disponible
-AUR-002,Manilla tejida Corona,Manillas,125000,,manilla-tejida-corona.jpg,disponible
-AUR-003,Manilla tejida Trébol negro,Manillas,105000,,manilla-tejida-trebol-negro.jpg,disponible
-AUR-004,Manilla tejida San Benito,Manillas,105000,,manilla-tejida-san-benito.jpg,disponible
-AUR-005,Manilla tejida San Benito Dorada grande,Manillas,135000,,manilla-tejida-san-benito-dorada-grande.jpg,disponible
-AUR-006,Manilla tejida San Benito Dorada pequeña,Manillas,90000,,manilla-tejida-san-benito-dorada-pequena.jpg,disponible
-AUR-007,Manilla tejida Neoprenos y Balín Diamantado No. 6 (roja),Manillas,80000,,manilla-tejida-neoprenos-y-balin-diamantado-no-6-roja.jpg,disponible
-AUR-008,Manilla tejida Neoprenos y Balines Diamantados No. 6 (negra),Manillas,60000,,manilla-tejida-neoprenos-y-balines-diamantados-no-6-negra.jpg,disponible
-AUR-009,Anillo 1 carril balines lisos,Anillos,45000,,anillo-1-carril-balines-lisos.jpg,disponible
-AUR-010,Anillo tejido balines lisos,Anillos,45000,,anillo-tejido-balines-lisos.jpg,disponible
-AUR-011,Anillo tejido Corona,Anillos,90000,,anillo-tejido-corona.jpg,disponible
-AUR-012,Anillo tejido San Benito,Anillos,90000,,anillo-tejido-san-benito.jpg,disponible
-AUR-013,Topos rosca de seguridad San Benito,Topos,90000,,topos-rosca-de-seguridad-san-benito.jpg,disponible
-AUR-014,Topos rosca de seguridad Virgen,Topos,90000,,topos-rosca-de-seguridad-virgen.jpg,disponible
-AUR-015,Topos rosca de seguridad Joya verde,Topos,90000,,topos-rosca-de-seguridad-joya-verde.jpg,disponible
+AUR-001,Manilla tejida ADN,Manillas tejidas,35000,,aur-001-manilla-tejida-adn-1.jpg|aur-001-manilla-tejida-adn-2.jpg|aur-001-manilla-tejida-adn-3.jpg,disponible
+AUR-002,Manilla tejida ADN diamantada,Manillas tejidas,60000,,aur-002-manilla-tejida-adn-diamantada-1.jpg,disponible
+AUR-003,Manilla tejida macramé,Manillas tejidas,70000,,aur-003-manilla-tejida-macrame-1.jpg|aur-003-manilla-tejida-macrame-2.jpg,disponible
+AUR-004,Manilla tejida Corona,Manillas tejidas,120000,,aur-004-manilla-tejida-corona-1.jpg,disponible
+AUR-005,Manilla tejida,Manillas tejidas,65000,,aur-005-manilla-tejida-1.jpg,disponible
+AUR-006,Manilla tejida Virgen,Manillas tejidas,120000,,aur-006-manilla-tejida-virgen-1.jpg,disponible
+AUR-007,Manilla tejida 10 balines lisos #4,Manillas tejidas,70000,,aur-007-manilla-tejida-10-balines-lisos-4-1.jpg,disponible
+AUR-008,Manilla tejida ADN 7 balines,Manillas tejidas,45000,,aur-008-manilla-tejida-adn-7-balines-1.jpg|aur-008-manilla-tejida-adn-7-balines-2.jpg,disponible
+AUR-009,Topos con rosca de seguridad,Topos rosca,85000,,aur-009-topos-con-rosca-de-seguridad-1.jpg|aur-009-topos-con-rosca-de-seguridad-2.jpg,disponible
+AUR-010,Topos con rosca de seguridad,Topos rosca,85000,,aur-010-topos-con-rosca-de-seguridad-1.jpg|aur-010-topos-con-rosca-de-seguridad-2.jpg,disponible
+AUR-011,Manilla tejida 3 carriles mixta,Manillas tejidas,130000,,aur-011-manilla-tejida-3-carriles-mixta-1.jpg|aur-011-manilla-tejida-3-carriles-mixta-2.jpg,disponible
+AUR-012,Manilla tejida 3 carriles diamantada,Manillas tejidas,140000,,aur-012-manilla-tejida-3-carriles-diamantada-1.jpg|aur-012-manilla-tejida-3-carriles-diamantada-2.jpg,disponible
+AUR-013,Manilla tejida Corona con neoprenos,Manillas tejidas,115000,,aur-013-manilla-tejida-corona-con-neoprenos-1.jpg|aur-013-manilla-tejida-corona-con-neoprenos-2.jpg,disponible
+AUR-014,Manilla tejida Virgen,Manillas tejidas,110000,,aur-014-manilla-tejida-virgen-1.jpg|aur-014-manilla-tejida-virgen-2.jpg,disponible
+AUR-015,Manilla tejida 7 balines lisos,Manillas tejidas,70000,,aur-015-manilla-tejida-7-balines-lisos-1.jpg|aur-015-manilla-tejida-7-balines-lisos-2.jpg,disponible
+AUR-016,Manilla tejida macramé mix,Manillas tejidas,70000,,aur-016-manilla-tejida-macrame-mix-1.jpg|aur-016-manilla-tejida-macrame-mix-2.jpg,disponible
+AUR-017,Anillo tejido moño balines diamantados #4,Anillos tejidos,80000,,aur-017-anillo-tejido-mono-balines-diamantados-4-1.jpg|aur-017-anillo-tejido-mono-balines-diamantados-4-2.jpg,disponible
+AUR-018,Cadena Singapur 1 mm 50 cm,Cadenas 50 cm,105000,,aur-018-cadena-singapur-1-mm-50-cm-1.jpg|aur-018-cadena-singapur-1-mm-50-cm-2.jpg,disponible
+AUR-019,Cadena Cartier 2 mm 50 cm,Cadenas 50 cm,180000,,aur-019-cadena-cartier-2-mm-50-cm-1.jpg|aur-019-cadena-cartier-2-mm-50-cm-2.jpg,disponible
+AUR-020,Manilla tejida 10 balines diamantados #3,Manillas tejidas,70000,,aur-020-manilla-tejida-10-balines-diamantados-3-1.jpg|aur-020-manilla-tejida-10-balines-diamantados-3-2.jpg,disponible
+AUR-021,Combo cadena Singapur con dije San Benito de protección,Cadenas 50 cm,145000,,aur-021-combo-cadena-singapur-con-dije-san-benito-de-proteccion-1.jpg|aur-021-combo-cadena-singapur-con-dije-san-benito-de-proteccion-2.jpg,disponible
+AUR-022,Combo cadena Singapur con dije de la Virgen,Cadenas 50 cm,145000,,aur-022-combo-cadena-singapur-con-dije-de-la-virgen-1.jpg|aur-022-combo-cadena-singapur-con-dije-de-la-virgen-2.jpg,disponible
+AUR-023,Topos con rosca de seguridad,Topos rosca,85000,,aur-023-topos-con-rosca-de-seguridad-1.jpg|aur-023-topos-con-rosca-de-seguridad-2.jpg,disponible
+AUR-024,Anillo tejido 2 carriles diamantado,Anillos tejidos,95000,,aur-024-anillo-tejido-2-carriles-diamantado-1.jpg,disponible
+AUR-025,Anillo tejido mariposa diamantado,Anillos tejidos,105000,,aur-025-anillo-tejido-mariposa-diamantado-1.jpg,disponible
+AUR-026,Anillo tejido 3 carriles diamantado,Anillos tejidos,130000,,aur-026-anillo-tejido-3-carriles-diamantado-1.jpg,disponible
+AUR-027,Anillo tejido trenzado con balines diamantados,Anillos tejidos,90000,,aur-027-anillo-tejido-trenzado-con-balines-diamantados-1.jpg,disponible
+AUR-028,Anillo tejido un carril diamantado,Anillos tejidos,65000,,aur-028-anillo-tejido-un-carril-diamantado-1.jpg,disponible
+AUR-029,Anillo tejido un carril liso,Anillos tejidos,55000,,aur-029-anillo-tejido-un-carril-liso-1.jpg,disponible
+AUR-030,Anillo tejido San Benito de protección diamantado,Anillos tejidos,100000,,aur-030-anillo-tejido-san-benito-de-proteccion-diamantado-1.jpg,disponible
+AUR-031,Anillo tejido San Benito de protección liso,Anillos tejidos,80000,,aur-031-anillo-tejido-san-benito-de-proteccion-liso-1.jpg,disponible
+AUR-032,Anillo tejido Cristo diamantado,Anillos tejidos,100000,,aur-032-anillo-tejido-cristo-diamantado-1.jpg,disponible
+AUR-033,Anillo tejido Cristo liso,Anillos tejidos,80000,,aur-033-anillo-tejido-cristo-liso-1.jpg,disponible
+AUR-034,Anillo tejido Virgen diamantada con balines lisos,Anillos tejidos,90000,,aur-034-anillo-tejido-virgen-diamantada-con-balines-lisos-1.jpg,disponible
+AUR-035,Anillo tejido Corona con balines lisos,Anillos tejidos,95000,,aur-035-anillo-tejido-corona-con-balines-lisos-1.jpg,disponible
+AUR-036,Anillo tejido Corona diamantada,Anillos tejidos,110000,,aur-036-anillo-tejido-corona-diamantada-1.jpg,disponible
+AUR-037,Anillo tejido trébol dorado con balines lisos,Anillos tejidos,90000,,aur-037-anillo-tejido-trebol-dorado-con-balines-lisos-1.jpg,disponible
+AUR-038,Anillo tejido trébol dorado con balines diamantados,Anillos tejidos,120000,,aur-038-anillo-tejido-trebol-dorado-con-balines-diamantados-1.jpg,disponible
+AUR-039,Anillo tejido trébol de colores,Anillos tejidos,90000,,aur-039-anillo-tejido-trebol-de-colores-1.jpg,disponible
+AUR-040,Anillo tejido moño,Anillos tejidos,80000,,aur-040-anillo-tejido-mono-1.jpg,disponible
+AUR-041,Anillo tejido América de Cali con balines lisos,Anillos tejidos,90000,,aur-041-anillo-tejido-america-de-cali-con-balines-lisos-1.jpg,disponible
+AUR-042,Anillo tejido Deportivo Cali con balines lisos,Anillos tejidos,90000,,aur-042-anillo-tejido-deportivo-cali-con-balines-lisos-1.jpg,disponible
+AUR-043,Pulsera chinesca 2.3 mm 20 cm,Pulsos,145000,,aur-043-pulsera-chinesca-2-3-mm-20-cm-1.jpg,disponible
+AUR-044,Pulsera lazo 2 mm 18 cm,Pulsos,140000,,aur-044-pulsera-lazo-2-mm-18-cm-1.jpg,disponible
+AUR-045,Pulsera GC,Pulsos,245000,,aur-045-pulsera-gc-1.jpg,disponible
+AUR-046,Pulsera escalera 2 mm 18 cm,Pulsos,100000,,aur-046-pulsera-escalera-2-mm-18-cm-1.jpg,disponible
+AUR-047,Pulsera militar diamantada,Pulsos,110000,,aur-047-pulsera-militar-diamantada-1.jpg,disponible
+AUR-048,Pulsera tenis centro esmeralda 17 cm,Pulsos,190000,,aur-048-pulsera-tenis-centro-esmeralda-17-cm-1.jpg,disponible
+AUR-049,Pulsera tenis centro heritage 17 cm,Pulsos,235000,,aur-049-pulsera-tenis-centro-heritage-17-cm-1.jpg,disponible
+AUR-050,Topos con rosca de seguridad,Topos rosca,85000,,aur-050-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-051,Topos con rosca de seguridad,Topos rosca,85000,,aur-051-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-052,Topos con rosca de seguridad,Topos rosca,85000,,aur-052-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-053,Topos con rosca de seguridad,Topos rosca,85000,,aur-053-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-054,Topos con rosca de seguridad,Topos rosca,85000,,aur-054-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-055,Topos con rosca de seguridad,Topos rosca,85000,,aur-055-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-056,Topos con rosca de seguridad,Topos rosca,85000,,aur-056-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-057,Topos con rosca de seguridad,Topos rosca,85000,,aur-057-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-058,Topos con rosca de seguridad,Topos rosca,85000,,aur-058-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-059,Topos con rosca de seguridad,Topos rosca,85000,,aur-059-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-060,Topos con rosca de seguridad,Topos rosca,85000,,aur-060-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-061,Topos con rosca de seguridad,Topos rosca,85000,,aur-061-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-062,Topos con rosca de seguridad,Topos rosca,85000,,aur-062-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-063,Topos con rosca de seguridad,Topos rosca,85000,,aur-063-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-064,Topos con rosca de seguridad,Topos rosca,85000,,aur-064-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-065,Topos con rosca de seguridad,Topos rosca,85000,,aur-065-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-066,Topos con rosca de seguridad,Topos rosca,85000,,aur-066-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-067,Topos con rosca de seguridad,Topos rosca,85000,,aur-067-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-068,Topos con rosca de seguridad,Topos rosca,85000,,aur-068-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-069,Topos con rosca de seguridad,Topos rosca,85000,,aur-069-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-070,Topos con rosca de seguridad,Topos rosca,85000,,aur-070-topos-con-rosca-de-seguridad-1.jpg,disponible
+AUR-071,Manilla tejida trébol negro con balines diamantados,Manillas tejidas,105000,,aur-071-manilla-tejida-trebol-negro-con-balines-diamantados-1.jpg,disponible
+AUR-072,Manilla tejida full balines lisos #3,Manillas tejidas,175000,,aur-072-manilla-tejida-full-balines-lisos-3-1.jpg,disponible
+AUR-073,Manilla tejida full balines lisos #4,Manillas tejidas,185000,,aur-073-manilla-tejida-full-balines-lisos-4-1.jpg,disponible
+AUR-074,Manilla tejida full balines lisos #5,Manillas tejidas,200000,,aur-074-manilla-tejida-full-balines-lisos-5-1.jpg,disponible
+AUR-075,Manilla tejida full balines lisos #6,Manillas tejidas,255000,,aur-075-manilla-tejida-full-balines-lisos-6-1.jpg,disponible
+AUR-076,Manilla tejida GC,Manillas tejidas,95000,,aur-076-manilla-tejida-gc-1.jpg,disponible
+AUR-077,Manilla tejida zig zag diamantada,Manillas tejidas,220000,,aur-077-manilla-tejida-zig-zag-diamantada-1.jpg,disponible
+AUR-078,Manilla tejida zig zag lisa,Manillas tejidas,145000,,aur-078-manilla-tejida-zig-zag-lisa-1.jpg,disponible
+AUR-079,Manilla tejida tres carriles,Manillas tejidas,230000,,aur-079-manilla-tejida-tres-carriles-1.jpg,disponible
+AUR-080,Manilla tejida full balines diamantados #4,Manillas tejidas,220000,,aur-080-manilla-tejida-full-balines-diamantados-4-1.jpg,disponible
+AUR-081,Manilla tejida full balines diamantados #5,Manillas tejidas,230000,,aur-081-manilla-tejida-full-balines-diamantados-5-1.jpg,disponible
+AUR-082,Manilla tejida full balines diamantados #6,Manillas tejidas,250000,,aur-082-manilla-tejida-full-balines-diamantados-6-1.jpg,disponible
+AUR-083,Manilla tejida con neoprenos,Manillas tejidas,105000,,aur-083-manilla-tejida-con-neoprenos-1.jpg,disponible
+AUR-084,Manilla tejida Corona con neoprenos,Manillas tejidas,145000,,aur-084-manilla-tejida-corona-con-neoprenos-1.jpg,disponible
+AUR-085,Manilla tejida con tréboles dorados,Manillas tejidas,145000,,aur-085-manilla-tejida-con-treboles-dorados-1.jpg,disponible
+AUR-086,Manilla tejida escudo América de Cali,Manillas tejidas,95000,,aur-086-manilla-tejida-escudo-america-de-cali-1.jpg,disponible
+AUR-087,Cadena cuadrada 1 mm 50 cm,Cadenas 50 cm,150000,,aur-087-cadena-cuadrada-1-mm-50-cm-1.jpg,disponible
+AUR-088,Cadena GC rosada 50 cm,Cadenas 50 cm,585000,,aur-088-cadena-gc-rosada-50-cm-1.jpg,disponible
+AUR-089,Cadena Cartier 4 mm 50 cm,Cadenas 50 cm,285000,,aur-089-cadena-cartier-4-mm-50-cm-1.jpg,disponible
+AUR-090,Cadena banana 2 mm 50 cm,Cadenas 50 cm,180000,,aur-090-cadena-banana-2-mm-50-cm-1.jpg,disponible
+AUR-091,Cadena banana 3 mm 50 cm,Cadenas 50 cm,200000,,aur-091-cadena-banana-3-mm-50-cm-1.jpg,disponible
+AUR-092,Cadena Cartier 1.5 mm 50 cm,Cadenas 50 cm,200000,,aur-092-cadena-cartier-1-5-mm-50-cm-1.jpg,disponible
