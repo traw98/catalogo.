@@ -164,10 +164,46 @@
     return ["Todo"].concat(vistas);
   }
 
+  /* Portada por secciones: con "Todo" y sin búsqueda se ven tarjetas de sección */
+  function enPortada() { return categoria === "Todo" && !sinTildes(busqueda); }
+
+  function tarjetaSeccion(c) {
+    var lista = productos.filter(function (p) { return p.categoria === c; });
+    var portada = lista.filter(function (p) { return p.fotos.length && p.estado !== "agotado"; })[0] || lista[0];
+    var n = lista.length;
+    return '<button type="button" class="seccion" data-cat="' + esc(c) + '">' +
+      '<span class="seccion-foto">' + (portada && portada.fotos[0] ? imgHTML(portada.fotos[0], "", ' loading="lazy" decoding="async"') : "") + "</span>" +
+      '<span class="seccion-info"><span class="seccion-nombre">' + esc(c) + '</span>' +
+      '<span class="seccion-n">' + n + (n === 1 ? " pieza" : " piezas") + "</span></span></button>";
+  }
+
+  function irASeccion(c, sinHistorial) {
+    categoria = c;
+    if (!sinHistorial) {
+      try {
+        var url = location.pathname + (c === "Todo" ? "" : "?seccion=" + encodeURIComponent(c));
+        history.pushState({ seccion: c }, "", url);
+      } catch (e) { /* sin historial */ }
+    }
+    pintarChips(); pintar();
+    var filtros = document.querySelector(".filtros"), conteo = $("conteo");
+    var alto = filtros ? filtros.offsetHeight : 0;
+    var y = conteo.getBoundingClientRect().top + window.pageYOffset - alto - 12;
+    if (window.pageYOffset > y) window.scrollTo(0, y);
+    var chip = document.querySelector('.chip[aria-pressed="true"]');
+    if (chip && chip.scrollIntoView) chip.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  function seccionDeURL() {
+    var m = /[?&]seccion=([^&#]*)/.exec(location.search);
+    var c = m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "Todo";
+    return categorias().indexOf(c) === -1 ? "Todo" : c;
+  }
+
   function pintarChips() {
     var cats = categorias();
     $("chips").innerHTML = cats.map(function (c) {
-      return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === categoria) + '">' + esc(c) + "</button>";
+      return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === categoria) + '">' + esc(c === "Todo" ? "Secciones" : c) + "</button>";
     }).join("");
   }
 
@@ -201,10 +237,21 @@
   }
 
   function pintar() {
+    var rej = $("rejilla");
+    if (enPortada()) {
+      var cats = categorias().slice(1);
+      rej.className = "rejilla rejilla-secciones";
+      rej.innerHTML = cats.map(tarjetaSeccion).join("");
+      $("conteo").innerHTML = cats.length + " secciones · " + productos.length + " piezas · <span class=\"conteo-ayuda\">Toca una sección</span>";
+      $("vacio").hidden = true;
+      return;
+    }
+    rej.className = "rejilla";
     var lista = visibles();
     $("rejilla").innerHTML = lista.map(tarjeta).join("");
     var n = lista.length;
-    $("conteo").textContent = n + (n === 1 ? " pieza" : " piezas") + (categoria !== "Todo" ? " · " + categoria : "");
+    $("conteo").innerHTML = (categoria !== "Todo" || busqueda ? '<button type="button" class="volver" data-cat="Todo">← Secciones</button>' : "") +
+      '<span>' + n + (n === 1 ? " pieza" : " piezas") + (categoria !== "Todo" ? " · " + esc(categoria) : "") + "</span>";
     var vacio = $("vacio");
     if (!n && productos.length) {
       vacio.innerHTML = "<strong>No hay piezas con esa búsqueda</strong><span>Prueba con otra palabra o mira todo el catálogo.</span>" +
@@ -293,6 +340,10 @@
       navigator.clipboard.writeText(url).then(function () { boton.textContent = "Enlace copiado"; }, mostrar);
     } catch (e) { mostrar(); }
   });
+  window.addEventListener("popstate", function () {
+    var c = seccionDeURL();
+    if (c !== categoria) { categoria = c; pintarChips(); pintar(); }
+  });
   window.addEventListener("hashchange", function () {
     var id = location.hash.slice(1);
     if (id) abrir(id, true); else { empujado = false; cerrar(); }
@@ -303,8 +354,11 @@
     var a = e.target.closest("[data-abrir]");
     if (a) { abrir(a.dataset.abrir); return; }
     var c = e.target.closest("[data-cat]");
-    if (c) { categoria = c.dataset.cat; pintarChips(); pintar(); return; }
-    if (e.target.id === "limpiar") { categoria = "Todo"; busqueda = ""; $("q").value = ""; pintarChips(); pintar(); }
+    if (c) {
+      if (c.dataset.cat === "Todo" && busqueda) { busqueda = ""; $("q").value = ""; }
+      irASeccion(c.dataset.cat); return;
+    }
+    if (e.target.id === "limpiar") { busqueda = ""; $("q").value = ""; irASeccion("Todo"); }
   });
   $("q").addEventListener("input", function () { busqueda = this.value; pintar(); });
 
@@ -482,6 +536,7 @@
       error("El archivo <code>productos.csv</code> no tiene productos. Agrega una fila por producto debajo de los títulos.");
       return;
     }
+    categoria = seccionDeURL();
     pintarChips();
     pintar();
     var id = location.hash.slice(1);

@@ -153,9 +153,11 @@
 .chip[aria-pressed="true"] { background: linear-gradient(135deg, #d42a3c, #8e1525); color: #fff3e6; border-color: var(--gold); }
 
 /* Tarjetas como regalo: cinta roja con moño en la esquina */
+.seccion { border-color: rgba(194, 29, 48, .5); }
 .pieza { border-color: rgba(194, 29, 48, .45); box-shadow: 0 0 0 1px rgba(27, 116, 70, .25) inset; }
 .pieza:hover { border-color: #d42a3c; }
-.pieza-foto::after {
+.pieza-foto::after,
+.seccion-foto::after {
   content: "";
   position: absolute;
   top: 0; right: 0;

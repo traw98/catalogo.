@@ -264,6 +264,41 @@ main.envoltura { padding-block: 18px 72px; }
 @media (min-width: 720px) { .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 @media (min-width: 1040px) { .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } }
 
+/* ---------- Portada por secciones ---------- */
+.conteo { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+.conteo-ayuda { color: var(--gold); }
+.volver {
+  font: inherit;
+  letter-spacing: .14em;
+  color: var(--on-gold);
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+  border: 1px solid var(--gold);
+  border-radius: var(--r);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.seccion {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  text-align: center;
+  color: var(--ink);
+  font: inherit;
+  background: linear-gradient(180deg, rgba(23, 20, 29, .9), rgba(12, 11, 16, .95));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .25s, transform .25s;
+}
+.seccion:hover, .seccion:focus-visible { border-color: var(--line-hi); transform: translateY(-2px); }
+.seccion-foto { position: relative; display: block; aspect-ratio: 1 / 1; background: #0c0b10; overflow: hidden; }
+.seccion-foto img { width: 100%; height: 100%; object-fit: cover; }
+.seccion-info { display: grid; gap: 2px; padding: 14px 10px 16px; }
+.seccion-nombre { font-family: var(--f-display); font-size: 1.22rem; line-height: 1.2; color: var(--gold-hi); text-wrap: balance; }
+.seccion-n { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
 .pieza {
   display: flex;
   flex-direction: column;
