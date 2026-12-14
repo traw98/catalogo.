@@ -18,6 +18,18 @@
       g.appendChild(b);
     }
     marca.insertBefore(g, marca.firstChild);
+    var pino = document.createElement("div");
+    pino.className = "nav-pino"; pino.setAttribute("aria-hidden", "true");
+    g.parentNode.insertBefore(pino, g.nextSibling);
+    var pie = document.querySelector(".pie");
+    if (pie) { var p2 = pino.cloneNode(); pie.insertBefore(p2, pie.firstChild); }
+    [["roja", "6%", 70, 30, 0], ["oro", "16%", 120, 22, 1.2], ["verde", "84%", 100, 26, .6], ["roja", "93%", 160, 30, 1.8]].forEach(function (b) {
+      var c = document.createElement("span");
+      c.className = "nav-colgante " + b[0]; c.setAttribute("aria-hidden", "true");
+      c.style.left = b[1]; c.style.height = b[2] + "px";
+      c.style.setProperty("--t", b[3] + "px"); c.style.animationDelay = -b[4] + "s";
+      marca.appendChild(c);
+    });
 
     var lema = document.querySelector(".lema");
     if (lema) {
@@ -26,6 +38,10 @@
       var estrella = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z" fill="currentColor"/></svg>';
       s.innerHTML = estrella + '<span>Feliz Navidad <span class="sv" lang="sv">· God Jul</span></span>' + estrella;
       lema.parentNode.insertBefore(s, lema);
+      var cinta = document.createElement("p");
+      cinta.className = "nav-cinta";
+      cinta.textContent = "Regala AUREV esta Navidad";
+      lema.parentNode.insertBefore(cinta, lema);
     }
   }
 
@@ -44,12 +60,12 @@
     cv.width = w * dpr; cv.height = h * dpr;
     cv.style.width = w + "px"; cv.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var cuantos = Math.round(Math.min(90, w * h / 14000));
+    var cuantos = Math.round(Math.min(150, w * h / 8000));
     copos = [];
     for (var i = 0; i < cuantos; i++) copos.push(nuevo(true));
   }
   function nuevo(cualquierY) {
-    var r = Math.random() * 2 + 0.8;
+    var r = Math.random() * 2.4 + 1;
     return { x: Math.random() * w, y: cualquierY ? Math.random() * h : -5, r: r,
              v: 12 + r * 14, f: Math.random() * Math.PI * 2, a: 0.35 + Math.random() * 0.5,
              oro: Math.random() < 0.3 };
