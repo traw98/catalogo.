@@ -67,7 +67,8 @@
     precio: ["precio", "valor"],
     descripcion: ["descripcion", "detalle", "detalles"],
     fotos: ["fotos", "foto", "imagen", "imagenes"],
-    estado: ["estado"]
+    estado: ["estado"],
+    promo: ["promo", "promocion", "precio promo", "oferta"]
   };
 
   function aProductos(filas) {
@@ -92,6 +93,11 @@
         nombre: v("nombre"),
         categoria: v("categoria") || "Otros",
         precio: digitos ? parseInt(digitos, 10) : null,
+        promo: (function () {
+          var d = v("promo").replace(/[^\d]/g, "");
+          var n = d ? parseInt(d, 10) : null;
+          return n && digitos && n < parseInt(digitos, 10) ? n : null;
+        })(),
         descripcion: v("descripcion"),
         fotos: v("fotos").split(/[|,]/).map(function (s) { return s.trim(); }).filter(Boolean),
         estado: sinTildes(v("estado")) || "disponible"
@@ -132,7 +138,12 @@
     return location.href.split("#")[0] + "#" + p.id;
   }
   function textoPrecio(p) {
+    if (p.promo != null) return precioCOP(p.promo) + " (promoción, antes " + precioCOP(p.precio) + ")";
     return p.precio != null ? precioCOP(p.precio) : "precio por confirmar";
+  }
+  function precioHTML(p) {
+    if (p.promo != null) return '<s class="antes">' + esc(precioCOP(p.precio)) + '</s> <span class="promo">' + esc(precioCOP(p.promo)) + "</span>";
+    return esc(p.precio != null ? precioCOP(p.precio) : "Precio por confirmar");
   }
   function llenar(plantilla, p) {
     return String(plantilla)
@@ -218,11 +229,12 @@
 
   function tarjeta(p) {
     var agotado = p.estado === "agotado";
-    var sello = p.estado === "nuevo" ? '<span class="sello nuevo">Nuevo</span>'
+    var sello = p.promo != null && p.estado !== "agotado" ? '<span class="sello promo">Promoción</span>'
+      : p.estado === "nuevo" ? '<span class="sello nuevo">Nuevo</span>'
       : agotado ? '<span class="sello agotado">Agotado</span>' : "";
     var mas = p.fotos.length > 1 ? '<span class="mas-fotos">' + p.fotos.length + " fotos</span>" : "";
     var precio = p.precio != null
-      ? '<p class="precio">' + esc(precioCOP(p.precio)) + "</p>"
+      ? '<p class="precio">' + precioHTML(p) + "</p>"
       : '<p class="precio consultar">Consultar precio</p>';
     var boton = agotado
       ? '<a class="btn-wa apagado" href="' + esc(waPieza(p)) + '" target="_blank" rel="noopener">' + ICONO_WA + '<span>Avísame<span class="solo-ancho"> cuando llegue</span></span></a>'
@@ -289,7 +301,7 @@
     actual = p;
     $("d-cat").textContent = p.categoria + (p.estado === "agotado" ? " · Agotado" : p.estado === "nuevo" ? " · Nuevo" : "");
     $("d-nombre").textContent = p.nombre;
-    $("d-precio").textContent = textoPrecio(p).replace(/^precio/, "Precio");
+    $("d-precio").innerHTML = precioHTML(p);
     $("d-precio").className = "precio grande" + (p.precio == null ? " consultar" : "");
     $("d-desc").textContent = p.descripcion;
     $("d-cod").textContent = "Código " + p.codigo;

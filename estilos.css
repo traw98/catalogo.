@@ -402,6 +402,9 @@ main.envoltura { padding-block: 18px 72px; }
   letter-spacing: .02em;
 }
 .precio.consultar { color: var(--muted); font-size: .9rem; }
+.precio .antes { color: var(--muted); font-weight: 400; font-size: .85em; text-decoration: line-through; margin-right: 4px; }
+.precio .promo { color: #ff6b6b; font-weight: 600; }
+.sello.promo { background: #c62828; color: #fff; }
 .pieza .btn-wa { margin-top: auto; }
 .pieza-info .precio { margin-bottom: 8px; }
 
