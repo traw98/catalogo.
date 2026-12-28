@@ -353,6 +353,35 @@ main.envoltura { padding-block: 18px 72px; }
   padding: 5px 7px;
   border-radius: 2px;
 }
+
+/* ---------- Flechas ‹ › ---------- */
+.pieza-marco, .d-marco { position: relative; }
+.pieza-marco.con-flechas, .d-marco { touch-action: pan-y pinch-zoom; }
+.flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-hi);
+  border-radius: 50%;
+  background: rgba(7, 7, 11, .72);
+  color: var(--gold-hi);
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.flecha:hover { border-color: var(--gold-hi); background: rgba(7, 7, 11, .9); }
+.flecha svg { width: 22px; height: 22px; }
+.flecha-izq { left: 10px; }
+.flecha-der { right: 10px; }
+.pieza-marco .flecha { width: 36px; height: 36px; margin-top: -18px; }
+.pieza-marco .flecha svg { width: 18px; height: 18px; }
+.pieza-marco .flecha-izq { left: 6px; }
+.pieza-marco .flecha-der { right: 6px; }
 .pieza-info {
   display: flex;
   flex-direction: column;

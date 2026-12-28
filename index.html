@@ -87,7 +87,11 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
   <div class="d-galeria">
-    <div class="d-foto"><img id="d-img" alt=""></div>
+    <div id="d-marco" class="d-marco">
+      <div class="d-foto"><img id="d-img" alt=""></div>
+      <button type="button" class="flecha flecha-izq" id="d-ant" data-paso="-1"></button>
+      <button type="button" class="flecha flecha-der" id="d-sig" data-paso="1"></button>
+    </div>
     <div id="d-miniaturas" class="d-miniaturas"></div>
   </div>
   <div class="d-info">
