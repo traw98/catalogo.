@@ -7,6 +7,8 @@
   var WA = String(A.whatsapp || "").replace(/\D/g, "");
   var $ = function (id) { return document.getElementById(id); };
   var ICONO_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 L5.3 15.6 A8.2 8.2 0 1 1 8.6 18.6 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10.2c.4 1.9 2.2 3.8 4.6 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var ICONO_IZQ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICONO_DER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var SIN_FOTO = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0e0c12"/>' +
     '<circle cx="200" cy="185" r="62" fill="none" stroke="#8c6a30" stroke-width="4"/>' +
@@ -232,7 +234,12 @@
     var sello = p.promo != null && p.estado !== "agotado" ? '<span class="sello promo">Promoción</span>'
       : p.estado === "nuevo" ? '<span class="sello nuevo">Nuevo</span>'
       : agotado ? '<span class="sello agotado">Agotado</span>' : "";
-    var mas = p.fotos.length > 1 ? '<span class="mas-fotos">' + p.fotos.length + " fotos</span>" : "";
+    var varias = p.fotos.length > 1;
+    var mas = varias ? '<span class="mas-fotos">1/' + p.fotos.length + "</span>" : "";
+    var flechas = varias
+      ? '<button type="button" class="flecha flecha-izq" data-paso="-1" aria-label="Foto anterior de ' + esc(p.nombre) + '">' + ICONO_IZQ + "</button>" +
+        '<button type="button" class="flecha flecha-der" data-paso="1" aria-label="Foto siguiente de ' + esc(p.nombre) + '">' + ICONO_DER + "</button>"
+      : "";
     var precio = p.precio != null
       ? '<p class="precio">' + precioHTML(p) + "</p>"
       : '<p class="precio consultar">Consultar precio</p>';
@@ -240,8 +247,9 @@
       ? '<a class="btn-wa apagado" href="' + esc(waPieza(p)) + '" target="_blank" rel="noopener">' + ICONO_WA + '<span>Avísame<span class="solo-ancho"> cuando llegue</span></span></a>'
       : '<a class="btn-wa" href="' + esc(waPieza(p)) + '" target="_blank" rel="noopener">' + ICONO_WA + '<span>Pedir<span class="solo-ancho"> por WhatsApp</span></span></a>';
     return '<article class="pieza' + (agotado ? " es-agotado" : "") + '">' +
+      '<div class="pieza-marco' + (varias ? " con-flechas" : "") + '" data-pieza="' + esc(p.id) + '" data-n="0">' +
       '<button type="button" class="pieza-foto" data-abrir="' + esc(p.id) + '" aria-label="Ver ' + esc(p.nombre) + '">' +
-      imgHTML(p.fotos[0], p.nombre, ' loading="lazy" decoding="async"') + sello + mas + "</button>" +
+      imgHTML(p.fotos[0], p.nombre, ' loading="lazy" decoding="async"') + sello + mas + "</button>" + flechas + "</div>" +
       '<div class="pieza-info"><p class="eyebrow">' + esc(p.categoria) + "</p>" +
       '<h3><button type="button" data-abrir="' + esc(p.id) + '">' + esc(p.nombre) + "</button></h3>" +
       (p.descripcion ? '<p class="pieza-desc">' + esc(p.descripcion) + "</p>" : "") +
@@ -285,14 +293,79 @@
   /* ---------- Ficha de detalle ---------- */
   var dlg = $("detalle");
   var actual = null;
+  var fotoActual = 0;
 
   function verFoto(i) {
     if (!actual) return;
+    fotoActual = i;
     var cont = $("d-img").parentNode;
     cont.innerHTML = imgHTML(actual.fotos[i], actual.nombre, ' id="d-img"');
     Array.prototype.forEach.call($("d-miniaturas").children, function (b, j) {
       b.setAttribute("aria-current", String(j === i));
     });
+    pintarFlecha($("d-ant"), -1);
+    pintarFlecha($("d-sig"), 1);
+  }
+
+  /* Flechas de la ficha: primero las fotos de la pieza y después la pieza vecina */
+  function vecina(paso) {
+    var lista = enPortada() ? [] : visibles();
+    if (lista.indexOf(actual) === -1) {
+      lista = productos.filter(function (p) { return p.categoria === actual.categoria; });
+    }
+    return lista[lista.indexOf(actual) + paso];
+  }
+  function hayFoto(paso) {
+    var i = fotoActual + paso;
+    return i >= 0 && i < actual.fotos.length;
+  }
+  function pintarFlecha(boton, paso) {
+    var foto = hayFoto(paso);
+    boton.hidden = !foto && !vecina(paso);
+    boton.setAttribute("aria-label", (foto ? "Foto " : "Pieza ") + (paso > 0 ? "siguiente" : "anterior"));
+  }
+  function mover(paso) {
+    if (!actual) return;
+    if (hayFoto(paso)) { verFoto(fotoActual + paso); return; }
+    var p = vecina(paso);
+    if (!p) return;
+    abrir(p.id, true);
+    if (paso < 0 && p.fotos.length > 1) verFoto(p.fotos.length - 1);
+    dlg.scrollTop = 0;
+    try { history.replaceState(history.state, "", "#" + p.id); } catch (e) { /* sin historial */ }
+  }
+
+  /* Flechas de la tarjeta: solo las fotos de esa pieza, en círculo */
+  function moverTarjeta(marco, paso) {
+    var p = productos.find(function (x) { return x.id === marco.dataset.pieza; });
+    if (!p || p.fotos.length < 2) return;
+    var n = (+marco.dataset.n + paso + p.fotos.length) % p.fotos.length;
+    marco.dataset.n = n;
+    marco.querySelector("img").outerHTML = imgHTML(p.fotos[n], p.nombre);
+    marco.querySelector(".mas-fotos").textContent = (n + 1) + "/" + p.fotos.length;
+  }
+
+  /* Deslizar con el dedo hacia los lados */
+  function alDeslizar(zona, selector, accion) {
+    var inicio = null;
+    zona.addEventListener("touchstart", function (e) {
+      var el = e.touches.length === 1 && e.target.closest(selector);
+      inicio = el ? { el: el, x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    zona.addEventListener("touchmove", function (e) {
+      if (!inicio || !e.cancelable) return;
+      var dx = e.touches[0].clientX - inicio.x, dy = e.touches[0].clientY - inicio.y;
+      if (e.touches.length === 1 && Math.abs(dx) > Math.abs(dy)) e.preventDefault();   // de lado: no mover la página
+    }, { passive: false });
+    zona.addEventListener("touchend", function (e) {
+      if (!inicio) return;
+      var t = e.changedTouches[0], dx = t.clientX - inicio.x, dy = t.clientY - inicio.y, el = inicio.el;
+      inicio = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (e.cancelable) e.preventDefault();   // que el deslizamiento no cuente como toque
+      accion(dx < 0 ? 1 : -1, el);
+    });
+    zona.addEventListener("touchcancel", function () { inicio = null; });
   }
 
   function abrir(id, desdeHash) {
@@ -341,8 +414,19 @@
   dlg.addEventListener("click", function (e) {
     if (e.target === dlg) { cerrar(); return; }
     var b = e.target.closest("[data-foto]");
-    if (b) verFoto(+b.dataset.foto);
+    if (b) { verFoto(+b.dataset.foto); return; }
+    var f = e.target.closest("[data-paso]");
+    if (f) mover(+f.dataset.paso);
   });
+  $("d-ant").innerHTML = ICONO_IZQ;
+  $("d-sig").innerHTML = ICONO_DER;
+  dlg.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "INPUT" || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight") mover(1);
+    else if (e.key === "ArrowLeft") mover(-1);
+  });
+  alDeslizar($("d-marco"), "#d-marco", mover);
+  alDeslizar($("rejilla"), ".con-flechas", function (paso, marco) { moverTarjeta(marco, paso); });
   $("d-cerrar").addEventListener("click", cerrar);
   $("d-copiar").addEventListener("click", function () {
     if (!actual) return;
@@ -363,8 +447,15 @@
 
   /* ---------- Eventos ---------- */
   document.addEventListener("click", function (e) {
+    var f = e.target.closest(".pieza-marco [data-paso]");
+    if (f) { moverTarjeta(f.parentNode, +f.dataset.paso); return; }
     var a = e.target.closest("[data-abrir]");
-    if (a) { abrir(a.dataset.abrir); return; }
+    if (a) {
+      abrir(a.dataset.abrir);
+      var marco = a.closest(".pieza-marco");
+      if (marco && +marco.dataset.n) verFoto(+marco.dataset.n);   // abre en la foto que se estaba viendo
+      return;
+    }
     var c = e.target.closest("[data-cat]");
     if (c) {
       if (c.dataset.cat === "Todo" && busqueda) { busqueda = ""; $("q").value = ""; }
